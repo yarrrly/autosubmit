@@ -1,0 +1,24 @@
+Timestamp: 2026-11-26T11:31:15,049836891+00:00
+Label: T0-AS
+Database: autosubmit
+
+===== CATALOG QUERY BENCHMARKS =====
+Timing is on.
+schemas
+1
+Time: 1.027 ms
+relations
+428
+Time: 0.265 ms
+attributes
+3243
+Time: 0.378 ms
+dependencies
+1769
+Time: 0.309 ms
+indexes
+168
+Time: 0.148 ms
+nspname
+public
+Time: 0.114 ms

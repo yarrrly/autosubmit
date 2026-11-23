@@ -1,0 +1,80 @@
+backend_type,object,context,reads,read_bytes,read_time,writes,write_bytes,write_time,writebacks,writeback_time,extends,extend_bytes,extend_time,hits,evictions,reuses,fsyncs,fsync_time,stats_reset
+client backend,relation,bulkread,277,7692288,0,0,0,0,0,0,,,,14,0,8,,,2026-11-26 11:29:56.213332+00
+client backend,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+client backend,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+client backend,relation,normal,258,2736128,0,0,0,0,0,0,16,131072,0,24724,0,,0,0,2026-11-26 11:29:56.213332+00
+client backend,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+client backend,temp relation,normal,0,0,0,0,0,0,,,0,0,0,0,0,,,,2026-11-26 11:29:56.213332+00
+client backend,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+client backend,wal,normal,0,0,0,37,4562944,0,,,,,,,,,5,0,2026-11-26 11:29:56.213332+00
+autovacuum launcher,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+autovacuum launcher,relation,init,0,0,0,0,0,0,0,0,,,,0,0,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum launcher,relation,normal,0,0,0,0,0,0,0,0,,,,0,0,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum launcher,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum launcher,wal,normal,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum worker,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+autovacuum worker,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum worker,relation,normal,2,16384,0,0,0,0,0,0,0,0,0,88,0,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum worker,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+autovacuum worker,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+autovacuum worker,wal,normal,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background worker,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+background worker,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+background worker,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+background worker,relation,normal,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+background worker,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+background worker,temp relation,normal,0,0,0,0,0,0,,,0,0,0,0,0,,,,2026-11-26 11:29:56.213332+00
+background worker,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background worker,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walsender,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+walsender,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+walsender,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+walsender,relation,normal,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+walsender,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+walsender,temp relation,normal,0,0,0,0,0,0,,,0,0,0,0,0,,,,2026-11-26 11:29:56.213332+00
+walsender,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walsender,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+slotsync worker,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+slotsync worker,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+slotsync worker,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+slotsync worker,relation,normal,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+slotsync worker,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+slotsync worker,temp relation,normal,0,0,0,0,0,0,,,0,0,0,0,0,,,,2026-11-26 11:29:56.213332+00
+slotsync worker,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+slotsync worker,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+standalone backend,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+standalone backend,relation,bulkwrite,0,0,0,0,0,0,0,0,1,65536,0,7,0,0,,,2026-11-26 11:29:56.213332+00
+standalone backend,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+standalone backend,relation,normal,479,4440064,0,1037,8495104,0,0,0,597,5586944,0,91773,0,,0,0,2026-11-26 11:29:56.213332+00
+standalone backend,relation,vacuum,8,81920,0,0,0,0,0,0,0,0,0,930,0,0,,,2026-11-26 11:29:56.213332+00
+standalone backend,wal,init,,,,1,16777216,0,,,,,,,,,1,0,2026-11-26 11:29:56.213332+00
+standalone backend,wal,normal,3,24576,0,759,13918208,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background writer,relation,init,,,,0,0,0,0,0,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background writer,relation,normal,,,,0,0,0,0,0,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background writer,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+background writer,wal,normal,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+checkpointer,relation,init,,,,0,0,0,0,0,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+checkpointer,relation,normal,,,,0,0,0,0,0,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+checkpointer,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+checkpointer,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+io worker,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+io worker,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+io worker,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+io worker,relation,normal,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+io worker,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+io worker,temp relation,normal,0,0,0,0,0,0,,,0,0,0,0,0,,,,2026-11-26 11:29:56.213332+00
+io worker,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+io worker,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+startup,relation,bulkread,0,0,0,0,0,0,0,0,,,,0,0,0,,,2026-11-26 11:29:56.213332+00
+startup,relation,bulkwrite,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+startup,relation,init,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+startup,relation,normal,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,0,2026-11-26 11:29:56.213332+00
+startup,relation,vacuum,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,2026-11-26 11:29:56.213332+00
+startup,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+startup,wal,normal,2,16384,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walreceiver,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walreceiver,wal,normal,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walsummarizer,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walsummarizer,wal,normal,0,0,0,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walwriter,wal,init,,,,0,0,0,,,,,,,,,0,0,2026-11-26 11:29:56.213332+00
+walwriter,wal,normal,,,,3,24576,0,,,,,,,,,3,0,2026-11-26 11:29:56.213332+00

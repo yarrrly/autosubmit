@@ -1,0 +1,4 @@
+datname,usename,state,connection_count
+,,,7
+,postgres,,1
+postgres,postgres,active,1

@@ -1,0 +1,2 @@
+schema_name,tables,indexes,sequences,views,materialized_views,columns
+public,3,3,3,0,0,12

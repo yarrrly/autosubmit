@@ -1,0 +1,124 @@
+Timestamp: 2026-11-26T11:51:42,287578940+00:00
+Label: T3
+Database: autosubmit
+
+===== CATALOG QUERY BENCHMARKS =====
+Timing is on.
+schemas
+101
+Time: 1.040 ms
+relations
+5933
+Time: 0.866 ms
+attributes
+45975
+Time: 4.353 ms
+dependencies
+22486
+Time: 1.645 ms
+indexes
+2770
+Time: 0.402 ms
+nspname
+public
+a000
+a001
+a002
+a003
+a004
+a005
+a006
+a007
+a008
+a009
+a00a
+a00b
+a00c
+a00d
+a00e
+a00f
+a00g
+a00h
+a00i
+a00j
+a00k
+a00l
+a00m
+a00n
+a00o
+a00p
+a00q
+a00r
+a00s
+a00t
+a00u
+a00v
+a00w
+a00x
+a00y
+a00z
+a010
+a011
+a012
+a013
+a014
+a015
+a016
+a017
+a018
+a019
+a01a
+a01b
+a01c
+a01d
+a01e
+a01f
+a01g
+a01h
+a01i
+a01j
+a01k
+a01l
+a01m
+a01n
+a01o
+a01p
+a01q
+a01r
+a01s
+a01t
+a01u
+a01v
+a01w
+a01x
+a01y
+a01z
+a020
+a021
+a022
+a023
+a024
+a025
+a026
+a027
+a028
+a029
+a02a
+a02b
+a02c
+a02d
+a02e
+a02f
+a02g
+a02h
+a02i
+a02j
+a02k
+a02l
+a02m
+a02n
+a02o
+a02p
+a02q
+a02r
+Time: 0.177 ms

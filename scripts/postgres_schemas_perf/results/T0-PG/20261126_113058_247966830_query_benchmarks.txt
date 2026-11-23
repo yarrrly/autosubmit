@@ -1,0 +1,24 @@
+Timestamp: 2026-11-26T11:30:58,249247110+00:00
+Label: T0-PG
+Database: postgres
+
+===== CATALOG QUERY BENCHMARKS =====
+Timing is on.
+schemas
+1
+Time: 1.070 ms
+relations
+415
+Time: 0.315 ms
+attributes
+3161
+Time: 0.339 ms
+dependencies
+1725
+Time: 0.266 ms
+indexes
+163
+Time: 0.134 ms
+nspname
+public
+Time: 0.108 ms

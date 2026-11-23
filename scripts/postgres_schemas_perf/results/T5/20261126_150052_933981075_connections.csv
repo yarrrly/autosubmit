@@ -1,0 +1,5 @@
+datname,usename,state,connection_count
+,,,7
+autosubmit,postgres,active,1
+,postgres,,1
+autosubmit,postgres,idle,1

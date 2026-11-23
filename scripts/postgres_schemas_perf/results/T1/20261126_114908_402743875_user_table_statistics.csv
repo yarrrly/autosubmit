@@ -1,0 +1,18 @@
+schemaname,relname,n_live_tup,n_dead_tup,last_vacuum,last_autovacuum,last_analyze,last_autoanalyze
+a000,experiment_run,3,23,,,,
+a000,experiment_structure,7,12,,2026-11-26 11:33:18.336302+00,,2026-11-26 11:33:18.341055+00
+a000,history_schema_version,1,0,,,,
+a000,job_data,8,22,,,,
+a000,job_list_schema_version,1,0,,,,
+a000,jobs,8,14,,,,2026-11-26 11:43:18.502275+00
+a000,preview_wrappers_info,2,2,,,,
+a000,preview_wrappers_jobs,2,2,,,,
+a000,sections,7,0,,,,
+a000,structure_data,14,0,,,,
+a000,user_metrics,0,0,,,,
+a000,wrappers_info,2,34,,,,
+a000,wrappers_jobs,2,0,,,,
+public,details,1,0,,,,
+public,experiment,1,0,,,,
+public,experiment_status,1,0,,,,
+public,general_schema_version,1,0,,,,

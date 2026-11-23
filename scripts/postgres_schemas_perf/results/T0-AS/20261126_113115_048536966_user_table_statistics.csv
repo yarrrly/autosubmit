@@ -1,0 +1,4 @@
+schemaname,relname,n_live_tup,n_dead_tup,last_vacuum,last_autovacuum,last_analyze,last_autoanalyze
+public,details,0,0,,,,
+public,experiment,0,0,,,,
+public,general_schema_version,1,0,,,,

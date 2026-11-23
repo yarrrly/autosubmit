@@ -1,0 +1,6 @@
+datname,stats_reset,xact_commit,xact_rollback,blks_read,blks_hit,tup_returned,tup_fetched,temp_files,temp_bytes,deadlocks,checksum_failures,checksum_last_failure
+autosubmit,,5463,1177,21,293965,2297083,96934,0,0,0,0,
+postgres,,86,0,311,12443,41630,7373,0,0,0,0,
+template0,,0,0,0,0,0,0,0,0,0,0,
+template1,,967,0,514,98024,93942,30101,0,0,0,0,
+,,0,0,62,2947,781,599,0,0,0,0,
