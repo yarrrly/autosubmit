@@ -1466,9 +1466,7 @@ class Job:
 
         # Compress if enabled
         for idx, remote_log in enumerate(remote_logs):
-            log_full_path = Path(
-                self.platform.files_path, remote_log
-            )
+            log_full_path = self.platform.files_path / remote_log
             if self.platform.compress_remote_logs:
                 compressed_path = self.platform.compress_file(str(log_full_path))
                 remote_logs[idx] = str(Path(compressed_path).name) if compressed_path else remote_log
@@ -1574,7 +1572,7 @@ class Job:
                     result_local = self.local_logs
                     result_remote = self.remote_logs
             else:
-                remote_out = Path(self.platform.files_path, self.remote_logs[0])
+                remote_out = self.platform.files_path / self.remote_logs[0]
                 parsed_id = self.platform.read_jobid_from_remote_log(str(remote_out))
                 if parsed_id is not None:
                     self.id = parsed_id

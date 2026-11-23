@@ -202,10 +202,7 @@ class ParamikoPlatform(Platform):
         self.remove_log_files_on_transfer = False
 
         if self.config:
-            platform_config = self.config.get("PLATFORMS", {}).get(
-                self.name.upper(), {}
-            )
-            self.remove_log_files_on_transfer = platform_config.get(
+            self.remove_log_files_on_transfer = self._get_platform_option(
                 "REMOVE_LOG_FILES_ON_TRANSFER", False
             )
         self._uses_local_api: bool = False
@@ -247,21 +244,6 @@ class ParamikoPlatform(Platform):
         self.poller = _init_poller()
         self._init_local_x11_display()
 
-    def _get_platform_option(self, key: str, default):
-        """Return a platform configuration option, falling back to ``default``.
-
-        The value is read from ``PLATFORMS.<NAME>``, so it is resolved at call
-        time and reflects configuration reloads.
-
-        :param key: Name of the platform option.
-        :param default: Value returned when the option is not set.
-        :return: The configured value, or ``default``.
-        """
-        return (
-            self.config.get("PLATFORMS", {})
-            .get(self.name.upper(), {})
-            .get(key, default)
-        )
 
     def _transport_stuck(self, error: BaseException) -> bool:
         """Return whether the current transport must be rebuilt after ``error``.
@@ -828,27 +810,26 @@ class ParamikoPlatform(Platform):
         :param dest: destination name
         :param must_exist: ignore if file exist or not
         """
-        path_root = Path("")
+        path_root = self.files_path
         try:
-            path_root = self.files_path
-            src = str(path_root / src)
-            dest = str(path_root / dest)
+            src_path = path_root / src
+            dest_path = str(path_root / dest)
             try:
-                self._ftpChannel.stat(dest)
+                self._ftpChannel.stat(dest_path)
             except OSError:
-                self._ftpChannel.rename(src, dest)
+                self._ftpChannel.rename(str(src_path), dest_path)
             return True
         except OSError as e:
             if str(e) in "Garbage":
                 raise AutosubmitError(
-                    f"File {path_root / src} does not exist, something went "
+                    f"File {src_path} does not exist, something went "
                     f"wrong with the platform",
                     6004,
                     str(e),
                 )
             if must_exist:
                 raise AutosubmitError(
-                    f"File {path_root / src} does not exist", 6004, str(e)
+                    f"File {src_path} does not exist", 6004, str(e)
                 )
             else:
                 Log.debug(f"File {path_root} does not exist ")
@@ -856,15 +837,15 @@ class ParamikoPlatform(Platform):
         except Exception as e:
             if str(e) in "Garbage":
                 raise AutosubmitError(
-                    f"File {self.files_path / src} does not exist", 6004, str(e)
+                    f"File {src_path} does not exist", 6004, str(e)
                 )
             if must_exist:
                 raise AutosubmitError(
-                    f"File {self.files_path / src} does not exist", 6004, str(e)
+                    f"File {src_path} does not exist", 6004, str(e)
                 )
             else:
                 Log.printlog(
-                    f"Log file couldn't be moved: {self.files_path / src}", 5001
+                    f"Log file couldn't be moved: {src_path}", 5001
                 )
                 return False
 

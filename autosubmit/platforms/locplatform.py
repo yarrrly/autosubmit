@@ -286,7 +286,7 @@ class LocalPlatform(ParamikoPlatform):
         # This function has a short sleep as the files are locally
         sleeptime = 1
         for i in range(max_retries):
-            if (Path(self.files_path) / src).is_file():
+            if (self.files_path / src).is_file():
                 return True
             sleep(sleeptime)
         return False
@@ -311,6 +311,7 @@ class LocalPlatform(ParamikoPlatform):
         :param dest: destination name.
         :param must_exist: ignore if file exist or not.
         """
+        path_root = Path('')
         try:
             path_root = self.files_path
             (path_root / src).rename(path_root / dest)
@@ -322,7 +323,7 @@ class LocalPlatform(ParamikoPlatform):
                 Log.debug(f"File {str(path_root)} does not exist ")
                 return False
         except Exception as e:
-            if str(e) in "Garbage":
+            if "Garbage" in str(e):
                 raise AutosubmitError(f"File {self.files_path / src} does not exist", 6004, str(e))
             if must_exist:
                 raise AutosubmitError(f"File {self.files_path / src} does not exist", 6004, str(e))
