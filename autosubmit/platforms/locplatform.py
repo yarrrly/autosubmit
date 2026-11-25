@@ -237,12 +237,12 @@ class LocalPlatform(ParamikoPlatform):
         """
         # This function is a copy of the slurm one
         log_dir = self.tmp_path / f"LOG_{self.expid}"
-        multiple_delete_previous_run = Path(log_dir) / "multiple_delete_previous_run.sh"
+        multiple_delete_previous_run = log_dir / "multiple_delete_previous_run.sh"
         if log_dir.exists():
             lang = locale.getlocale()[1]
             if lang is None:
                 lang = 'UTF-8'
-            open(multiple_delete_previous_run, 'wb+').write(("rm -f" + filenames).encode(lang))
+            open(multiple_delete_previous_run, 'wb+').write(("rm -f -- " + filenames).encode(lang))
             multiple_delete_previous_run.chmod(mode=0o770)
         return ""
 

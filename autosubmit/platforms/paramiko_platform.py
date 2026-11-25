@@ -654,7 +654,7 @@ class ParamikoPlatform(Platform):
                 if lang is None:
                     lang = "UTF-8"
             open(multiple_delete_previous_run, "wb+").write(
-                ("rm -f" + filenames).encode(lang)
+                ("rm -f " + filenames).encode(lang)
             )
             os.chmod(multiple_delete_previous_run, 0o770)
             self.send_file(multiple_delete_previous_run, False)
