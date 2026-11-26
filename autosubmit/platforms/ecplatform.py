@@ -140,7 +140,7 @@ class EcPlatform(ParamikoPlatform):
             self._ec_retry_count = 100
         self._ec_retry_flag = f"-retry {self._ec_retry_count}"
         self._allow_python_jobs = False
-        self.root_dir: Path | None = None
+        self.root_dir: Path = Path("")
         self.remote_log_dir: Path = Path("")
         self.cancel_cmd = ""
         self._checkjob_cmd = ""

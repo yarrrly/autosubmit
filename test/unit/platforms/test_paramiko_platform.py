@@ -419,10 +419,10 @@ def test_delete_file_errors(error, expected_error_or_return_value, paramiko_plat
     [
         (OSError("Garbage"), True, AutosubmitError),
         (OSError("garbage"), True, AutosubmitError),
-        (OSError("garbage"), False, False),
+        (OSError("DifferentIssue"), False, False),
         (Exception("Garbage"), True, AutosubmitError),
         (Exception("garbage"), True, AutosubmitError),
-        (Exception("garbage"), False, False)
+        (Exception("DifferentIssue"), False, False)
     ],
     ids=[
             "OSError garbage should exists",
@@ -446,10 +446,10 @@ def test_move_file_errors(error, must_exist, expected_error_or_return_value, par
     if expected_error_or_return_value is AutosubmitError:
         with pytest.raises(expected_error_or_return_value) as exc_info:  # type: ignore
             paramiko_platform.move_file('a.txt', 'b.txt', must_exist=must_exist)
-            # We can also check how the path is formed
-            files_path = paramiko_platform.files_path
-            assert str(files_path / 'a.txt') in str(exc_info.value)
-            assert str(files_path / files_path / 'a.txt') not in str(exc_info.value)
+
+        files_path = paramiko_platform.files_path
+        assert str(files_path / 'a.txt') in str(exc_info.value)
+        assert str(files_path / files_path / 'a.txt') not in str(exc_info.value)
     else:
         r = paramiko_platform.move_file('a.txt', 'b.txt', must_exist=must_exist)
         assert r == expected_error_or_return_value

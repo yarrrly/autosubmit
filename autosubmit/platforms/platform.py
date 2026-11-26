@@ -49,6 +49,9 @@ if TYPE_CHECKING:
     from autosubmit.job.job_list import JobList
     from autosubmit.job.job_packages import JobPackageBase
 
+_DEFAULT_2FA_TIMEOUT = 300
+"""Default number of seconds of inactivity after which Paramiko timeouts the 2FA session."""
+
 
 def _init_logs_log_process(as_conf: 'AutosubmitConfig', platform_name: str) -> None:
     Log.set_console_level(as_conf.experiment_data.get("LOG_RECOVERY_CONSOLE_LEVEL", "DEBUG"))
@@ -216,7 +219,7 @@ class Platform(ABC):
         self._submit_cmd_x11 = None
         self._checkhost_cmd = None
         self.cancel_cmd = None
-        self.otp_timeout = self._get_platform_option("2FA_TIMEOUT", 300)
+        self.otp_timeout = self._get_platform_option("2FA_TIMEOUT", _DEFAULT_2FA_TIMEOUT)
         self.two_factor_auth = self._get_platform_option("2FA", False)
         self.two_factor_method = self._get_platform_option("2FA_METHOD", "token")
         if auth_password is not None and self.two_factor_auth:
@@ -254,7 +257,8 @@ class Platform(ABC):
         self.remote_log_dir: Path = Path("")
         self.has_scheduler: bool = True
         self.IO_SAFE_WAIT = int(
-            self.config.get("PLATFORMS", {}).get(self.name.upper(), {}).get("IO_SAFE_WAIT", self.IO_SAFE_WAIT))
+            self._get_platform_option("IO_SAFE_WAIT", self.IO_SAFE_WAIT)
+        )
 
     @classmethod
     def update_workers(cls, event_worker):
@@ -392,7 +396,7 @@ class Platform(ABC):
 
     @root_dir.setter
     def root_dir(self, value):
-        self._root_dir = value
+        self._root_dir = Path(value)
 
     def _get_platform_option(self, key_value: str, default_value):
         """Return a platform configuration option, falling back to ``default``.
@@ -741,7 +745,7 @@ class Platform(ABC):
         if self.TYPE is PlatformType.LOCAL:
             path = self.root_dir / self.config.get("LOCAL_TMP_DIR", "") / f"LOG_{self.expid}"
         else:
-            path = Path(self.remote_log_dir)
+            path = self.remote_log_dir
 
         return path
 

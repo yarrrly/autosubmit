@@ -506,7 +506,7 @@ class Job:
         BasicConfig.read()
         self._tmp_path = Path(
             BasicConfig.LOCAL_ROOT_DIR, self.expid, BasicConfig.LOCAL_TMP_DIR)
-        self._log_path = Path(f"{self._tmp_path}/LOG_{self.expid}")
+        self._log_path = self._tmp_path / f"LOG_{self.expid}"
         self.updated = False
         if not loaded_data:
             self.log_recovery_call_count = copy.copy(self.updated_log)

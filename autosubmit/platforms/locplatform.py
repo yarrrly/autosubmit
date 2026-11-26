@@ -311,9 +311,8 @@ class LocalPlatform(ParamikoPlatform):
         :param dest: destination name.
         :param must_exist: ignore if file exist or not.
         """
-        path_root = Path('')
+        path_root = self.files_path
         try:
-            path_root = self.files_path
             (path_root / src).rename(path_root / dest)
             return True
         except OSError as e:
@@ -323,7 +322,7 @@ class LocalPlatform(ParamikoPlatform):
                 Log.debug(f"File {str(path_root)} does not exist ")
                 return False
         except Exception as e:
-            if "Garbage" in str(e):
+            if "garbage" in str(e).lower():
                 raise AutosubmitError(f"File {self.files_path / src} does not exist", 6004, str(e))
             if must_exist:
                 raise AutosubmitError(f"File {self.files_path / src} does not exist", 6004, str(e))
